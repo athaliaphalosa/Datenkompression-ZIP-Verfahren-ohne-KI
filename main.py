@@ -1,0 +1,1 @@
+print("Seminar Datenkompression --- ohne KI")

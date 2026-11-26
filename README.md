@@ -1,0 +1,1 @@
+# Datenkompression-ZIP-Verfahren-ohne-KI

@@ -1,0 +1,192 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #263238;
+}
+
+header {
+    background: #17365d;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    margin-top: 0;
+}
+
+header p {
+    margin: 6px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #17365d;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 25px;
+    border: 2px dashed #aab9c9;
+    border-radius: 6px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: #17365d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #285687;
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.statistics div {
+    background: #edf2f7;
+    padding: 20px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.statistics strong {
+    font-size: 25px;
+    color: #17365d;
+}
+
+.bar {
+    height: 24px;
+    background: #17365d;
+    border-radius: 4px;
+    transition: width 0.4s;
+}
+
+.compressed {
+    background: #168477;
+}
+
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.flow div {
+    background: #e4edf6;
+    padding: 18px;
+    border-radius: 5px;
+    color: #17365d;
+    font-weight: bold;
+}
+
+.tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.token {
+    background: #17365d;
+    color: white;
+    padding: 9px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.match {
+    background: #168477;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #dce2e8;
+    text-align: left;
+}
+
+th {
+    background: #17365d;
+    color: white;
+}
+
+#bitSequence {
+    background: #edf2f7;
+    padding: 15px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+code {
+    overflow-wrap: anywhere;
+}
+
+.note {
+    background: #edf2f7;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.success {
+    color: #168477;
+    font-weight: bold;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+}

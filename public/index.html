@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIP - Datenkompression</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>ZIP - Datenkompression</h1>
+    <p>Goethe-Universität Frankfurt am Main</p>
+    <p>Seminar Datenkompression | WS 2026/27</p>
+</header>
+
+<main>
+
+    <!-- Dateiauswahl -->
+    <section>
+        <h2>1. Dateien auswählen</h2>
+
+        <p>
+            Wählen Sie eine oder mehrere Text-, Bild-,
+            Audio- oder Videodateien aus.
+        </p>
+
+        <input type="file" id="fileInput" multiple>
+
+        <p>
+            Mehrfachauswahl möglich.
+            Zum Entpacken bitte genau eine ZIP-Datei auswählen.
+        </p>
+
+        <div class="buttons">
+            <button onclick="analyzeFile()">
+                Dateien analysieren
+            </button>
+
+            <button onclick="downloadFile('compress')">
+                ZIP erstellen
+            </button>
+
+            <button onclick="downloadFile('decompress')">
+                ZIP entpacken
+            </button>
+        </div>
+
+        <p id="status" role="status"></p>
+    </section>
+
+    <!-- Vergleich aller ausgewählten Dateien -->
+    <section id="comparison" hidden>
+        <h2>2. Vergleich der ausgewählten Dateien</h2>
+
+        <p>
+            Die Tabelle zeigt das Kompressionsergebnis
+            jeder einzelnen Datei als separates ZIP-Archiv.
+        </p>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                <tr>
+                    <th>Dateiname</th>
+                    <th>Originalgröße</th>
+                    <th>ZIP-Größe</th>
+                    <th>Ersparnis</th>
+                    <th>Visualisierung</th>
+                </tr>
+                </thead>
+
+                <tbody id="comparisonTable"></tbody>
+            </table>
+        </div>
+
+        <h3>Gemeinsames ZIP-Archiv</h3>
+
+        <p id="totalOriginal"></p>
+        <p id="totalCompressed"></p>
+        <p id="totalSaving"></p>
+
+        <h3>Ausgewählte Datei im Detail</h3>
+
+        <p id="selectedFile"></p>
+    </section>
+
+    <!-- Kompressionsergebnis einer einzelnen Datei -->
+    <section id="results" hidden>
+        <h2>3. Kompressionsergebnis</h2>
+
+        <div class="statistics">
+
+            <div>
+                <p>Originalgröße</p>
+                <strong id="originalSize">-</strong>
+            </div>
+
+            <div>
+                <p>ZIP-Größe</p>
+                <strong id="zipSize">-</strong>
+            </div>
+
+            <div>
+                <p>Speicherersparnis</p>
+                <strong id="saving">-</strong>
+            </div>
+
+        </div>
+
+        <h3>Größenvergleich</h3>
+
+        <p>Originaldatei</p>
+        <div class="bar" id="originalBar"></div>
+
+        <p>ZIP-Datei</p>
+        <div class="bar compressed" id="zipBar"></div>
+
+        <h3>Laufzeit</h3>
+
+        <p id="compressionTime"></p>
+        <p id="decompressionTime"></p>
+
+        <h3>Überprüfung der Datenintegrität</h3>
+
+        <p id="integrity"></p>
+
+        <h3>SHA-256-Prüfsummen</h3>
+
+        <p>Originaldatei:</p>
+        <code id="originalHash"></code>
+
+        <p>Wiederhergestellte Datei:</p>
+        <code id="decodedHash"></code>
+
+    </section>
+
+    <!-- Visualisierung der Kompressionsalgorithmen -->
+    <section id="visualization" hidden>
+        <h2>4. Visualisierung des Datenflusses</h2>
+
+        <h3>Codierung</h3>
+
+        <div class="flow">
+            <div>Originaldaten</div>
+            <span>→</span>
+            <div>LZ77</div>
+            <span>→</span>
+            <div>Huffman</div>
+            <span>→</span>
+            <div>Bitfolge</div>
+        </div>
+
+        <p>
+            Die Visualisierung erfolgt anhand der ersten
+            maximal 128 Bytes der ausgewählten Datei.
+        </p>
+
+        <h3>4.1 Originaldaten</h3>
+
+        <p>
+            Darstellung der ursprünglichen Bytes
+            im Hexadezimalformat.
+        </p>
+
+        <div id="originalBytes" class="tokens"></div>
+
+        <h3>4.2 LZ77-Codierung</h3>
+
+        <p>
+            Wiederholte Bytefolgen werden durch Rückverweise
+            mit einer Distanz und einer Länge ersetzt.
+        </p>
+
+        <div id="lz77Tokens" class="tokens"></div>
+
+        <p>
+            Blau: direkt gespeicherte Bytes (Literale).
+            Grün: Rückverweise (Distanz, Länge).
+        </p>
+
+        <p id="tokenCount"></p>
+
+        <h3>4.3 Huffman-Codierung</h3>
+
+        <p>
+            Häufig vorkommende Symbole erhalten in der Regel
+            kürzere Binärcodes als selten vorkommende Symbole.
+        </p>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Häufigkeit</th>
+                    <th>Binärcode</th>
+                </tr>
+                </thead>
+
+                <tbody id="huffmanTable"></tbody>
+            </table>
+        </div>
+
+        <h3>4.4 Codierte Bitfolge</h3>
+
+        <div id="bitSequence"></div>
+
+        <h3>4.5 Decodierung</h3>
+
+        <div class="flow">
+            <div>Bitfolge</div>
+            <span>→</span>
+            <div>Huffman-Decoder</div>
+            <span>→</span>
+            <div>LZ77-Decoder</div>
+            <span>→</span>
+            <div>Originaldaten</div>
+        </div>
+
+        <p id="decodedSample"></p>
+
+        <p class="note">
+            Die dargestellten LZ77- und Huffman-Algorithmen
+            dienen der didaktischen Veranschaulichung.
+            Die tatsächliche ZIP-Datei wird mit dem
+            DEFLATE-Codec der Python-Standardbibliothek erzeugt.
+            Die dargestellte Bitfolge entspricht daher nicht
+            dem tatsächlichen DEFLATE-Bitstrom der ZIP-Datei.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Demonstrations-Kit zur verlustfreien Datenkompression</p>
+    <p>Goethe-Universität Frankfurt am Main | WS 2026/27</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>

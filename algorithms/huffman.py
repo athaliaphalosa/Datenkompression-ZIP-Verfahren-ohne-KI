@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import count
 
 
-# Ein Knoten im Huffman-Baum
+# Ein Knoten im Huffman Baum
 class Node:
     def __init__(self, frequency, symbol=None, left=None, right=None):
         self.frequency = frequency
@@ -13,7 +13,7 @@ class Node:
         self.right = right
 
 
-# Huffman-Baum aufbauen
+# Huffman Baum aufbauen
 def build_tree(data):
     frequencies = Counter(data)
     queue = []
@@ -39,7 +39,7 @@ def build_tree(data):
     return queue[0][2]
 
 
-# Binaercodes aus dem Baum erzeugen
+#Binärcodes aus dem Baum erzeugen
 def build_codes(node, prefix="", codes=None):
     if codes is None:
         codes = {}
@@ -56,7 +56,7 @@ def build_codes(node, prefix="", codes=None):
     return codes
 
 
-# Daten codieren
+#Daten codieren
 def compress(data):
     tree = build_tree(data)
     codes = build_codes(tree)
@@ -66,7 +66,7 @@ def compress(data):
     return encoded, tree, codes
 
 
-# Daten decodieren
+#Daten decodieren
 def decompress(encoded, tree):
     if tree is None:
         if encoded:

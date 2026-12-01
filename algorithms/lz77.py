@@ -7,10 +7,10 @@ def compress(data, window_size=32768, max_length=258):
         best_length = 0
         best_distance = 0
 
-        # Beginn des Suchfensters
+ #Beginn des Suchfensters
         start = max(0, position - window_size)
 
-        # Nach Wiederholungen im Suchfenster suchen
+#Nach Wiederholungen im Suchfenster suchen
         for index in range(start, position):
             length = 0
 
@@ -25,7 +25,7 @@ def compress(data, window_size=32768, max_length=258):
                 best_length = length
                 best_distance = position - index
 
-        # Wiederholungen ab drei Bytes ersetzen
+#Wiederholungen ab drei Bytes ersetzen
         if best_length >= 3:
             tokens.append(("match", best_distance, best_length))
             position += best_length
@@ -50,7 +50,7 @@ def decompress(tokens):
             if distance <= 0 or distance > len(result):
                 raise ValueError("Ungültige Distanz")
 
-            # Zeichen aus bereits decodierten Daten kopieren
+ #Zeichen aus bereits decodierten Daten kopieren
             for _ in range(length):
                 result.append(result[-distance])
 

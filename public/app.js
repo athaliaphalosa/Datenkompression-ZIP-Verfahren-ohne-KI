@@ -7,7 +7,7 @@ function showStatus(message, error = false) {
 }
 
 
-// Ausgewählte Dateien für die Übertragung vorbereiten
+//Ausgewählte Dateien für die Übertragung vorbereiten
 function getFormData() {
     const files = document.getElementById("fileInput").files;
 
@@ -32,7 +32,7 @@ function setText(id, value) {
 }
 
 
-// Dateigröße lesbar darstellen
+//Dateigröße lesbar darstellen
 function formatSize(bytes) {
     if (bytes < 1024) {
         return bytes + " Bytes";
@@ -46,7 +46,7 @@ function formatSize(bytes) {
 }
 
 
-// Speicherersparnis darstellen
+//Speicherersparnis darstellen
 function formatSaving(value, originalSize) {
     if (originalSize === 0 || value === null) {
         return "Nicht definiert";
@@ -56,7 +56,7 @@ function formatSaving(value, originalSize) {
 }
 
 
-// LZ77-Token beschriften
+//LZ77 Token beschriften
 function tokenLabel(token) {
     if (token[0] === "literal") {
         return "Byte " + token[1];
@@ -66,7 +66,7 @@ function tokenLabel(token) {
 }
 
 
-// Alle ausgewählten Dateien analysieren
+//Alle ausgewählten Dateien analysieren
 async function analyzeFile() {
     const formData = getFormData();
 
@@ -112,7 +112,7 @@ async function analyzeFile() {
 }
 
 
-// Vergleichstabelle erstellen
+//Vergleichstabelle erstellen
 function displayComparison(data) {
     document.getElementById("comparison").hidden = false;
 
@@ -168,7 +168,7 @@ function displayComparison(data) {
 }
 
 
-// Details einer ausgewählten Datei anzeigen
+//Details einer ausgewählten Datei anzeigen
 function showFileDetails(file) {
     setText("selectedFile", file.filename);
 
@@ -177,7 +177,7 @@ function showFileDetails(file) {
 }
 
 
-// Ergebnisse der Komprimierung anzeigen
+//Ergebnisse der Komprimierung anzeigen
 function displayResults(data) {
     document.getElementById("results").hidden = false;
 
@@ -196,7 +196,7 @@ function displayResults(data) {
         formatSaving(data.saving, data.original_size)
     );
 
-    // Größenvergleich der Original- und ZIP-Datei
+    //Größenvergleich der Original und ZIP Datei
     const maximum = Math.max(
         data.original_size,
         data.compressed_size,
@@ -209,7 +209,7 @@ function displayResults(data) {
     document.getElementById("zipBar").style.width =
         data.compressed_size / maximum * 100 + "%";
 
-    // Laufzeiten in Millisekunden
+    //Laufzeiten in Millisekunden
     setText(
         "compressionTime",
         "Komprimierungszeit: " +
@@ -222,7 +222,7 @@ function displayResults(data) {
         (data.decompression_time * 1000).toFixed(3) + " ms"
     );
 
-    // Original und decodierte Datei vergleichen
+    //Original und decodierte Datei vergleichen
     setText(
         "integrity",
         data.identical
@@ -233,17 +233,17 @@ function displayResults(data) {
     document.getElementById("integrity").className =
         data.identical ? "success" : "error";
 
-    // SHA-256-Prüfsummen
+    //SHA 256-Prüfsummen
     setText("originalHash", data.original_hash);
     setText("decodedHash", data.decoded_hash);
 }
 
 
-// LZ77 und Huffman visualisieren
+//LZ77 und Huffman visualisieren
 function displayVisualization(data) {
     document.getElementById("visualization").hidden = false;
 
-    // Originaldaten im Hexadezimalformat
+    //Originaldaten im Hexadezimalformat
     const original = document.getElementById("originalBytes");
 
     original.replaceChildren();
@@ -259,7 +259,7 @@ function displayVisualization(data) {
         original.appendChild(element);
     }
 
-    // LZ77-Token anzeigen
+    //LZ77-Token anzeigen
     const tokens = document.getElementById("lz77Tokens");
 
     tokens.replaceChildren();
@@ -282,7 +282,7 @@ function displayVisualization(data) {
         data.lz77_count + " LZ77-Token"
     );
 
-    // Huffman-Tabelle erstellen
+    //Huffman Tabelle erstellen
     const table = document.getElementById("huffmanTable");
 
     table.replaceChildren();
@@ -300,13 +300,13 @@ function displayVisualization(data) {
             item.code;
     }
 
-    // Codierte Bitfolge anzeigen
+    //Codierte Bitfolge anzeigen
     setText(
         "bitSequence",
         data.huffman_bits || "Keine Daten vorhanden"
     );
 
-    // Ergebnis der Decodierung
+    //Ergebnis der Decodierung
     setText(
         "decodedSample",
         data.sample_identical
@@ -319,7 +319,7 @@ function displayVisualization(data) {
 }
 
 
-// Dateien komprimieren oder entpacken
+//Dateien komprimieren oder entpacken
 async function downloadFile(action) {
     const formData = getFormData();
 
@@ -393,7 +393,7 @@ async function downloadFile(action) {
 }
 
 
-// Datei im Browser herunterladen
+//Datei im Browser herunterladen
 function saveBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
 
@@ -411,7 +411,7 @@ function saveBlob(blob, filename) {
 }
 
 
-// Alte Ergebnisse bei einer neuen Dateiauswahl ausblenden
+//Alte Ergebnisse bei einer neuen Dateiauswahl ausblenden
 document.getElementById("fileInput").addEventListener(
     "change",
     function () {

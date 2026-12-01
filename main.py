@@ -13,7 +13,7 @@ import zlib
 
 app = Flask(__name__, static_folder="public", static_url_path="")
 
-# Maximale Größe einer Upload-Anfrage: 50 MiB
+#Maximale Größe einer Upload-Anfrage: 50 MiB
 MAX_SIZE = 50 * 1024 * 1024
 
 app.config["MAX_CONTENT_LENGTH"] = MAX_SIZE
@@ -25,7 +25,7 @@ def index():
     return app.send_static_file("index.html")
 
 
-# Doppelte Dateinamen vermeiden
+#Doppelte Dateinamen vermeiden
 def unique_filename(filename, used_names):
     filename = secure_filename(filename) or "datei.bin"
 
@@ -41,7 +41,7 @@ def unique_filename(filename, used_names):
     return filename
 
 
-# Hochgeladene Dateien einlesen
+#Hochgeladene Dateien einlesen
 def read_files():
     uploads = request.files.getlist("files")
     files = []
@@ -58,7 +58,7 @@ def read_files():
     return files
 
 
-# Fehler bei zu großen Uploads
+#Fehler bei zu großen Uploads
 @app.errorhandler(413)
 def file_too_large(error):
     return jsonify({
@@ -66,7 +66,7 @@ def file_too_large(error):
     }), 413
 
 
-# Einzelne Datei analysieren
+#Einzelne Datei analysieren
 def analyze_single(filename, data):
     result = zip_codec.analyze(data, filename)
 
@@ -78,7 +78,7 @@ def analyze_single(filename, data):
     # LZ77-Codierung
     tokens = lz77.compress(sample)
 
-    # Huffman-Codierung der LZ77-Token
+    #Huffman-Codierung der LZ77 Token
     encoded, tree, codes = huffman.compress(tokens)
 
     frequencies = Counter(tokens)
@@ -98,7 +98,7 @@ def analyze_single(filename, data):
         for symbol, code in codes.items()
     ]
 
-    # Huffman- und LZ77-Decodierung
+    #Huffman- und LZ77-Decodierung
     decoded_tokens = huffman.decompress(encoded, tree)
 
     decoded_sample = lz77.decompress(decoded_tokens)
@@ -108,7 +108,7 @@ def analyze_single(filename, data):
     return result
 
 
-# Alle ausgewählten Dateien analysieren
+#Alle ausgewählten Dateien analysieren
 @app.route("/api/analyze", methods=["POST"])
 def analyze():
     files = read_files()
@@ -124,12 +124,12 @@ def analyze():
         result = analyze_single(filename, data)
         results.append(result)
 
-    # Gesamtgröße der Originaldateien
+    #Gesamtgröße der Originaldateien
     original_size = sum(
         len(data) for _, data in files
     )
 
-    # Gemeinsames ZIP-Archiv erstellen
+    #Gemeinsames ZIP-Archiv erstellen
     archive = zip_codec.compress_multiple(files)
 
     compressed_size = len(archive)
@@ -149,7 +149,7 @@ def analyze():
     })
 
 
-# ZIP-Datei zum Download bereitstellen
+#ZIP-Datei zum Download bereitstellen
 @app.route("/api/compress", methods=["POST"])
 def compress():
     files = read_files()
@@ -169,7 +169,7 @@ def compress():
     )
 
 
-# ZIP-Datei entpacken
+#ZIP-Datei entpacken
 @app.route("/api/decompress", methods=["POST"])
 def decompress():
     uploads = request.files.getlist("files")

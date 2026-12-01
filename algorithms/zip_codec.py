@@ -5,12 +5,12 @@ import time
 import hashlib
 
 
-# Einzelne Datei komprimieren
+#Einzelne Datei komprimieren
 def compress(data, filename="datei.txt", level=6):
     return compress_multiple([(filename, data)], level)
 
 
-# Mehrere Dateien in einem ZIP-Archiv speichern
+#Mehrere Dateien in einem ZIP Archiv speichern
 def compress_multiple(files, level=6):
     buffer = io.BytesIO()
 
@@ -27,7 +27,7 @@ def compress_multiple(files, level=6):
     return buffer.getvalue()
 
 
-# Einzelne Datei aus einem ZIP-Archiv lesen
+#Einzelne Datei aus einem ZIP Archiv lesen
 def decompress(zip_data):
     files = decompress_multiple(zip_data)
 
@@ -37,7 +37,7 @@ def decompress(zip_data):
     return files[0]
 
 
-# Mehrere Dateien aus einem ZIP-Archiv lesen
+#Mehrere Dateien aus einem ZIP Archiv glesen wird
 def decompress_multiple(zip_data):
     buffer = io.BytesIO(zip_data)
     files = []
@@ -53,7 +53,7 @@ def decompress_multiple(zip_data):
     return files
 
 
-# Kompressionsergebnis einer Datei untersuchen
+#Kompressionsergebnis einer Datei untersuchen
 def analyze(data, filename="datei.txt", level=6):
 
     start = time.perf_counter()

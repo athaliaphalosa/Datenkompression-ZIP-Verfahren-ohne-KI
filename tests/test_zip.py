@@ -19,7 +19,7 @@ class TestZIP(unittest.TestCase):
 
     def test_empty_file(self):
         compressed = zip_codec.compress(b"", "empty.txt")
-        filename, decoded = zip_codec.decompress(compressed)
+        _, decoded = zip_codec.decompress(compressed)
 
         self.assertEqual(decoded, b"")
 
@@ -27,7 +27,7 @@ class TestZIP(unittest.TestCase):
         data = bytes(range(256)) * 10
 
         compressed = zip_codec.compress(data, "binary.bin")
-        filename, decoded = zip_codec.decompress(compressed)
+        _, decoded = zip_codec.decompress(compressed)
 
         self.assertEqual(decoded, data)
 
@@ -52,6 +52,36 @@ class TestZIP(unittest.TestCase):
         result = zip_codec.analyze(b"A" * 10000)
 
         self.assertGreater(result["saving"], 0)
+
+    def test_multiple_files(self):
+        files = [
+            ("text.txt", b"Hallo Welt"),
+            ("binary.bin", bytes(range(256))),
+            ("empty.txt", b"")
+        ]
+
+        compressed = zip_codec.compress_multiple(files)
+        decoded = zip_codec.decompress_multiple(compressed)
+
+        self.assertEqual(decoded, files)
+
+    def test_multiple_file_names(self):
+        files = [
+            ("datei1.txt", b"ABC"),
+            ("datei2.txt", b"DEF")
+        ]
+
+        compressed = zip_codec.compress_multiple(files)
+
+        with zipfile.ZipFile(io.BytesIO(compressed)) as archive:
+            self.assertEqual(
+                archive.namelist(),
+                ["datei1.txt", "datei2.txt"]
+            )
+
+    def test_invalid_zip(self):
+        with self.assertRaises(zipfile.BadZipFile):
+            zip_codec.decompress_multiple(b"Keine ZIP-Datei")
 
 
 if __name__ == "__main__":
